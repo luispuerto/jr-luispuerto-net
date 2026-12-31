@@ -8,7 +8,7 @@ In any case, please, create a branch for your contribution, either on your fork 
 
 We are (trying to) follow [gitflow][] branching model, so if you are contributing to the code name your branch accordingly (fix, feature, etc). If you are contributing with content, either with a post or page we follow the convention `post/name-of-post` or `page/name-of-page` to name branches for the purpose of writing content and trying to mimic the gitflow method for code. The `name-of-post` has to be something descriptive and short. Doesn't have to be the tittle of the post. 
 
-Even if you have pushing permission never ever push to master before you talk to the other regular contributors, so no one ends up with a mess in their local repo that ends in everyone repo's.  
+Even if you have pushing permission never ever push to main before you talk to the other regular contributors, so no one ends up with a mess in their local repo that ends in everyone repo's.  
 
 ## Pull Request Process
 
@@ -27,9 +27,9 @@ All the merges have to go through pull request process. There could be two kinds
 1. Proofread the post to verify that there aren't any typo, o grammatical error. 
 2. Please verify the there are no broken links on your post, either to another post or any other content. You can use the [`html-proofer` gem][html-proofer] to help in this process this process. 
 3. Build the site locally so you can verify that is building as intended and nothing is out of place. 
-4. `git rebase -i` to `master` is really advisable and squashing all the commits into one very recommended before start the pull request process. 
+4. `git rebase -i` to `main` is really advisable and squashing all the commits into one very recommended before start the pull request process. 
 
-[issues]: https://github.com/luispuerto/jr.luispuerto.net/issues
+[issues]: https://github.com/luispuerto/jr-luispuerto-net/issues
 [html-proofer]: https://github.com/gjtorikian/html-proofer
 [code of conduct]: CODE_OF_CONDUCT.md
 [SemVer]: http://semver.org/

@@ -23,7 +23,7 @@ params:
   # Icons are Font Awesome names without `fa-`; they show in this order.
   social:
     - icon: github
-      url: https://github.com/luispuerto/jr.luispuerto.net
+      url: https://github.com/luispuerto/jr-luispuerto-net
   copyright: LPD
 
   # Additional profiles, selected with `author` in a post's front matter

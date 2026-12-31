@@ -2,7 +2,7 @@
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/64a22e3e-188f-43cc-b0f0-97b6ce218880/deploy-status)](https://app.netlify.com/sites/serene-euclid-a30478/deploys)
 [![Hugo](https://img.shields.io/badge/hugo-0.173.2-ff4088.svg?logo=hugo)][Hugo]
-[![GitHub](https://img.shields.io/github/license/luispuerto/jr.luispuerto.net?label=code%20license&logo=open-source-initiative&color=#3DA639)][LICENSE]
+[![GitHub](https://img.shields.io/github/license/luispuerto/jr-luispuerto-net?label=code%20license&logo=open-source-initiative&color=#3DA639)][LICENSE]
 [![License: copy;](https://img.shields.io/badge/&copy;content%20license-CopyRight-lightgrey)][LICENSE4CONTENT]
 
 This is a site to celebrate our son and share our experience as parents with the rest of the world. It also tries to be a gift to him in the future when he'll start to understand a little bit. 
@@ -39,7 +39,7 @@ This is a site to celebrate our son and share our experience as parents with the
 You can get a copy of this repo running the following in your terminal: 
 
 ```shell
-$ git clone https://github.com/luispuerto/jr.luispuerto.net.git
+$ git clone https://github.com/luispuerto/jr-luispuerto-net.git
 ```
 
 ### Prerequisites
@@ -216,7 +216,7 @@ To embed the following Google Drive video at url `https://drive.google.com/file/
 
 ## Issues
 
-Please submit any issues [here](https://github.com/luispuerto/jr.luisspuerto.net/issues).
+Please submit any issues [here](https://github.com/luispuerto/jr-luispuerto-net/issues).
 
 ## Contributing
 
@@ -266,11 +266,11 @@ We would like to specially acknowledge Thomas Vaeth work creating this template 
 [CONTRIBUTING.md]: CONTRIBUTING.md
 [CODE_OF_CONDUCT.md]: CODE_OF_CONDUCT.md
 [SemVer]: http://semver.org/
-[repo-tags]: https://github.com/luispuerto/jr.luispuerto.net/tags
+[repo-tags]: https://github.com/luispuerto/jr-luispuerto-net/tags
 [@thomasvaeth]: https://github.com/thomasvaeth
 [@luispuerto]: https://github.com/luispuerto
 [@oldiya]: https://github.com/oldiya
-[contributors]: https://github.com/luispuerto/jr.luispuerto.net/graphs/contributors
+[contributors]: https://github.com/luispuerto/jr-luispuerto-net/graphs/contributors
 [LICENSE4VENDORS]: LICENSE4VENDORS.md
 [luispuerto.net]: https://luispuerto.net
 [trophy-contri]: https://github.com/thomasvaeth/trophy-jekyll/graphs/contributors
