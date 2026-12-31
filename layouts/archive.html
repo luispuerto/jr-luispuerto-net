@@ -1,0 +1,32 @@
+{{ define "main" }}
+<section class="archives" itemscope itemtype="http://schema.org/Blog">
+  <a class="nav nav--black" href="{{ site.Home.RelPermalink }}">
+    <i class="fa fa-lg fa-arrow-left"></i>
+    <span>Back to Posts</span>
+  </a>
+  <header class="archives__header">
+    <span>{{ .Title }}</span>
+  </header>
+  <div class="section-padding archives__container">
+    {{- range where site.RegularPages "Section" "posts" }}
+      <article class="card" itemprop="blogPost" itemscope itemtype="http://schema.org/BlogPosting">
+        <a class="card__link" href="{{ .RelPermalink }}" itemprop="url">
+          <div class="card__img">
+            <figure class="absolute-bg wow" style="{{ partial "bg.html" (index .Params "image-sm" | default .Params.image) }}"></figure>
+          </div>
+          <div class="card__container">
+            <h2 class="card__header" itemprop="name">{{ .Title }}</h2>
+            <p class="card__count" itemprop="datePublished" datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+              {{ .Date.Format "Jan 2, 2006" }}
+              {{- with .Params.categories }}
+                in {{ delimit . ", " }}
+              {{- end }}
+            </p>
+            <span class="card__more">Read Post</span>
+          </div>
+        </a>
+      </article>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

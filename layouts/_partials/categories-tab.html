@@ -1,0 +1,22 @@
+<div class="tab">
+  <ul class="cards">
+    {{- range site.Taxonomies.categories.Alphabetical }}
+      <li class="card">
+        <a class="card__link" href="{{ .Page.RelPermalink }}">
+          <div class="card__img">
+            {{- with index .Pages.ByDate.Reverse 0 }}
+              <figure class="absolute-bg" style="{{ partial "bg.html" (index .Params "image-sm" | default .Params.image) }}"></figure>
+            {{- end }}
+          </div>
+          <div class="card__container">
+            <h2 class="card__header">{{ .Page.Title }}</h2>
+            <p class="card__count">{{ .Count }} Posts</p>
+            <span class="card__more">View All</span>
+          </div>
+        </a>
+      </li>
+    {{- end }}
+  </ul>
+
+  {{ partial "archive-link.html" . }}
+</div>

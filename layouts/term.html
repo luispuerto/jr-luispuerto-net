@@ -1,0 +1,40 @@
+{{ define "main" }}
+<section class="previews">
+  <div>
+    <a class="nav nav--white" href="{{ site.Home.RelPermalink }}">
+      <i class="fa fa-lg fa-arrow-left"></i>
+      <span>Back to Posts</span>
+    </a>
+    {{- range .Pages }}
+      <figure class="absolute-bg preview__img" style="{{ partial "bg.html" .Params.image }}"></figure>
+    {{- end }}
+    <div class="previews__container">
+      <span>Category</span>
+      <h1>{{ .Title }}</h1>
+    </div>
+  </div>
+
+  <div>
+    <header>
+      <ul class="tabs">
+        <li class="tabs__item">{{ .Title }}</li>
+        <li class="tabs__item">Categories</li>
+      </ul>
+    </header>
+
+    <div class="tab">
+      <ul itemscope itemtype="http://schema.org/Blog">
+        {{- range .Pages }}
+          <li class="preview" itemprop="blogPost" itemscope itemtype="http://schema.org/BlogPosting">
+            {{ partial "preview.html" . }}
+          </li>
+        {{- end }}
+      </ul>
+
+      {{ partial "archive-link.html" . }}
+    </div>
+
+    {{ partial "categories-tab.html" . }}
+  </div>
+</section>
+{{ end }}

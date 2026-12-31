@@ -1,0 +1,100 @@
+# Site settings
+title: Luis Puerto Jr.
+baseURL: https://jr.luispuerto.net/
+locale: en-US
+timeZone: UTC # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+
+params:
+  # SEO
+  email: luis.jr@luispuerto.net
+  description: >-
+    This the personal blog of Luis Puerto Jr. At the moment his parents are the
+    ones managing and writing on it.
+  twitter_username:
+  default_img: https://picsum.photos/2000/1200?image=1003
+
+  # Main profile
+  name: Luis Puerto Díaz
+  profile_img: https://picsum.photos/2000/1200?image=1003
+  about: >-
+    I just born and I'm here. Son of Olalla & Luis.
+    True European, since I was born in Finland from
+    Spanish parents. I just born and I'm here.
+  # Icons are Font Awesome names without `fa-`; they show in this order.
+  social:
+    - icon: github
+      url: https://github.com/luispuerto/jr-luispuerto-net
+  copyright: LPD
+
+  # Additional profiles, selected with `author` in a post's front matter
+  authors:
+    lpuerto:
+      name: Luis Puerto Sr.
+      profile_img: https://luispuerto.net/assets/images/pages/header-splash.jpg
+      about: >-
+        Father of the owner of the site. Born in Ponferrada, Spain.
+        A Forest Engineer interested in Science and Technology.
+        Fascinated about almost everything
+      email: luis@luispuerto.net
+      social:
+        - icon: twitter
+          url: https://twitter.com/lpuerto
+        - icon: linkedin
+          url: https://www.linkedin.com/in/lpuerto
+        - icon: github
+          url: https://github.com/luispuerto/
+        - icon: user-circle
+          url: https://luispuerto.net
+
+    olalla:
+      name: Olalla Díaz Yáñez
+      profile_img: https://olalladiaz.net/assets/images/profile.jpg
+      about: >-
+        Mother of the owner of the web.
+      social:
+        - icon: twitter
+          url: http://twitter.com/olalla
+        - icon: instagram
+          url: http://instagram.com/olalla
+        - icon: github
+          url: https://github.com/oldiya
+        - icon: user-circle
+          url: https://olalladiaz.net
+
+# URLs
+# Post URLs use the front matter date plus the file name without its date
+# prefix (or `slug`, if set).
+permalinks:
+  page:
+    posts: /:year/:month/:day/:slugorcontentbasename/
+  term:
+    categories: /category/:slug/
+# `:filename` is what strips the date prefix from post file names
+frontmatter:
+  publishDate: [":filename", ":default"]
+pagination:
+  pagerSize: 5
+  disableAliases: true
+
+# Outputting
+taxonomies:
+  category: categories
+disableKinds: # neither /posts/ nor /categories/ exists on this site
+  - section
+  - taxonomy
+capitalizeListTitles: false # show category names as they are written
+enableRobotsTXT: true
+outputs:
+  home: [html, rss]
+  term: [html]
+outputFormats:
+  rss:
+    mediaType: application/rss+xml
+    baseName: feed # keep the feed at /feed.xml
+
+# Markdown
+enableEmoji: true
+markup:
+  goldmark:
+    renderer:
+      unsafe: true # allow raw HTML in posts

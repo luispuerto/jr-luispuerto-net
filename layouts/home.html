@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- $paginator := .Paginate (where site.RegularPages "Section" "posts") }}
+<section class="previews">
+  <div>
+
+    {{- range $paginator.Pages }}
+      <figure class="absolute-bg preview__img" style="{{ partial "bg.html" (index .Params "image-fp" | default .Params.image) }}"></figure>
+    {{- end }}
+
+    <div class="previews__container">
+      <span>Welcome to</span>
+      <h1>{{ site.Title }}</h1>
+    </div>
+  </div>
+
+  <div>
+    <header>
+      <ul class="tabs">
+        <li class="tabs__item">Posts</li>
+        <li class="tabs__item">Categories</li>
+        <li class="tabs__link"><a href="{{ "about/" | relURL }}">About</a></li>
+      </ul>
+    </header>
+
+    <div class="tab">
+      <ul itemscope itemtype="http://schema.org/Blog">
+        {{- range $paginator.Pages }}
+          <li class="preview" itemprop="blogPost" itemscope itemtype="http://schema.org/BlogPosting">
+            <article>
+              {{ partial "preview.html" . }}
+            </article>
+          </li>
+        {{- end }}
+      </ul>
+
+      {{- if gt $paginator.TotalPages 1 }}
+        <div class="pagination">
+          {{- with $paginator.Prev }}
+            <a href="{{ .URL }}">Previous</a>
+          {{- end }}
+          {{- with $paginator.Next }}
+            <a href="{{ .URL }}">Next</a>
+          {{- end }}
+        </div>
+      {{- end }}
+
+      {{ partial "archive-link.html" . }}
+    </div>
+
+    {{ partial "categories-tab.html" . }}
+  </div>
+</section>
+{{ end }}

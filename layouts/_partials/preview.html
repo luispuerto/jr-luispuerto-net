@@ -1,0 +1,6 @@
+<a class="preview__link" href="{{ .RelPermalink }}" itemprop="url">
+  <span class="preview__date" itemprop="datePublished" datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "Jan 2, 2006" }}</span>
+  <h2 class="preview__header" itemprop="name">{{ .Title }}</h2>
+  <p class="preview__excerpt" itemprop="description">{{ partial "excerpt.html" . }}</p>
+  <span class="preview__more">Read More</span>
+</a>

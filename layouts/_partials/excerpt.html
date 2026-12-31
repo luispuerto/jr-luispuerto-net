@@ -1,0 +1,4 @@
+{{- /* Returns the first 30 words of a page as plain text. */ -}}
+{{- $text := delimit (first 30 .PlainWords) " " | htmlUnescape -}}
+{{- if gt (len .PlainWords) 30 }}{{ $text = printf "%s..." $text }}{{ end -}}
+{{- return $text -}}
