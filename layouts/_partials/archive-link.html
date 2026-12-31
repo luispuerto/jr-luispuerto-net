@@ -1,0 +1,8 @@
+<footer class="section-padding--sm footer">
+  <a class="footer__archive" href="{{ "archive/" | relURL }}">Archive</a>
+  <ul class="footer__social">
+    <a class="footer__archive" href="{{ "licenses/" | relURL }}">&copy;{{ now.Format "2006" }} {{ site.Params.copyright | default site.Title }}</a>
+    <li><a class="fa fa-lg fa-envelope-o" href="mailto:{{ site.Params.email }}"></a></li>
+    {{ partial "social.html" site.Params.social }}
+  </ul>
+</footer>

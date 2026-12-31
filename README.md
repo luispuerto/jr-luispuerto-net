@@ -1,7 +1,7 @@
 # Luis Puerto Díaz (Junior) site
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/64a22e3e-188f-43cc-b0f0-97b6ce218880/deploy-status)](https://app.netlify.com/sites/serene-euclid-a30478/deploys)
-[![Jekyll](https://img.shields.io/badge/jekyll-4.0.0-blue.svg?logo=jekyll)][Jekyll]
+[![Hugo](https://img.shields.io/badge/hugo-0.173.2-ff4088.svg?logo=hugo)][Hugo]
 [![GitHub](https://img.shields.io/github/license/luispuerto/jr.luispuerto.net?label=code%20license&logo=open-source-initiative&color=#3DA639)][LICENSE]
 [![License: copy;](https://img.shields.io/badge/&copy;content%20license-CopyRight-lightgrey)][LICENSE4CONTENT]
 
@@ -12,15 +12,13 @@ This is a site to celebrate our son and share our experience as parents with the
 - [Getting Starter](#getting-starter)
     - [Prerequisites](#prerequisites)
 - [Built With](#built-with)
-    - [Noteworthy Jekyll Plugins & Gems :gem:](#noteworthy-jekyll-plugins--gems-gem)
     - [Other:](#other)
 - [Edit and configuring the theme](#edit-and-configuring-the-theme)
     - [Site & SEO Settings](#site--seo-settings)
     - [Profile Settings](#profile-settings)
         - [Default Profile](#default-profile)
         - [Additional profiles](#additional-profiles)
-    - [Build Settings](#build-settings)
-    - [Outputting](#outputting)
+    - [URLs and Outputting](#urls-and-outputting)
 - [How to...](#how-to)
     - [Create a post?](#create-a-post)
     - [Add a responsive video](#add-a-responsive-video)
@@ -46,30 +44,22 @@ $ git clone https://github.com/luispuerto/jr.luispuerto.net.git
 
 ### Prerequisites
 
-The only prerequisite to run this blog locally is to have Jekyll on your machine. It's recommended to have also [Bundler][]. 
+To run this blog locally you need [Hugo][] and [Dart Sass][DartSass] on your machine. On macOS you can install both with Homebrew:
 
 ```shell
-$ gem install jekyll bundler
+$ brew install hugo sass/sass/sass
 ```
 
-Of course to be able to run Jekyll you need to have several other things on your system, like Ruby :gem:. Please check the [Jekyll docs][JekyllDocs] for more info about prerequisites. 
-
-All ruby gems dependencies are saved in the [`Gemfile`][]. Run `bundle install` after cloning the repo to install them. 
+Then run `hugo server` in the repo and open <http://localhost:1313>. The versions used to publish the site are in [`netlify.toml`][].
 
 ## Built With
 
 This site is build using the following software and services. 
 
-- [Jekyll][] - The static website generator used to build this site. 
-- [Bundler][] - Bundler manages an application's dependencies through its entire life, across many machines, systematically and repeatably. 
+- [Hugo][] - The static website generator used to build this site. 
+- [Dart Sass][DartSass] - Compiles the styles. 
 - [Trophy][trophy-template] - The starting point for this site, but right now it has suffered some modifications. 
 - [Netlify][] - Where we're building and hosting this site. 
-
-### Noteworthy Jekyll Plugins & Gems :gem:
-
-Since the site is not published in GitHub pages, we have more freedom using Jekyll plugins and we can have more granular control about what is running on the build. These are the most important gems I'm using, but you can check the complete list on my [Gemfile][].
-
-- [jemoji][] - The World without emojies is much more boring :man_shrugging:.
 
 ### Other:
 
@@ -80,29 +70,26 @@ I use the additional services, snippets and JavaScript in this site.
 
 ## Edit and configuring the theme 
 
-The theme is pretty simple, so there is no so much to configure. All configurations are on `_config.yml`, but if more editing is required digging through the code will be required. The `head.html` file is in the `_includes` folder and the Sass variables are found in the `_base.scss` file in the `_sass` folder.
+The theme is pretty simple, so there is no so much to configure. All configurations are on `hugo.yaml`, but if more editing is required digging through the code will be required. The `head.html` file is in the `layouts/_partials` folder and the Sass variables are found in the `_variables.scss` file in the `assets/scss` folder.
 
-Some descriptions for the `_config.yml` file. 
+Some descriptions for the `hugo.yaml` file. 
 
 ### Site & SEO Settings 
 
 ```yaml
 title:
-email:
-description:
-url:
-baseurl: ""
-google_analytics: UA—XXXXXXXX-X
-twitter_username: 
-default_img: 
+baseURL:
+params:
+  email:
+  description:
+  twitter_username: 
+  default_img: 
 ```
 
 - `title` - Title of blog
+- `baseURL` - URL of main website
 - `email` - Your email for the contact card and the footer
 - `description` - Description of blog (recommended to not go over 160 characters)
-- `url` - URL of main website
-- `baseurl` - Path of blog if adding this on to another website
-- `google_analytics` - Option field to replace with correct Google Analytics code
 - `twitter_username` - Twitter username
 - `default_img` - Image that will appear when posting links on social networks
 
@@ -113,107 +100,70 @@ There is a main profile or default profile, which correspond to the main author 
 #### Default Profile
 
 ```yaml
-name: 
-profile_img:
-about:
-social:
-  github:
-copyright: 
+params:
+  name: 
+  profile_img:
+  about:
+  social:
+    - icon: github
+      url:
+  copyright: 
 ```
 
 - `name` - Full name for SEO purposes
 - `profile_img` - Image for the profile card (size to 2000x1200px)
 - `about` - Short description that will be in the profile card
-- `social` - List of social networks for icons in the contact card and the footer ([Font Awesome](http://fontawesome.io/) is used, so only match the name of the icon, but do not include `fa-`)
+- `social` - List of social networks for icons in the contact card and the footer ([Font Awesome](http://fontawesome.io/) is used, so only match the name of the `icon`, but do not include `fa-`)
 - `copyright` - Name or initials under the site is copyrighted. 
 
 #### Additional profiles
 
 ```yaml
-authors: 
-      
-  username:
-    name: 
-    profile_img: 
-    about:
-    email: 
-    social:
-      twitter: 
-      linkedin:
-      github:
-      user-circle: # This is a good icon for the author site or about page
+params:
+  authors: 
+    username:
+      name: 
+      profile_img: 
+      about:
+      email: 
+      social:
+        - icon: twitter
+          url:
+        - icon: user-circle # This is a good icon for the author site or about page
+          url:
 ```
-
 
 - `username` - The username of the author that it's going to be use on post to mark the author of the post. 
 - `name` - Full name for SEO purposes
 - `profile_img` - Image for the profile card (size to 2000x1200px)
 - `about` - Short description that will be in the profile card
 - `email` - contact email of the author
-- `social` - List of social networks for icons in the contact card and the footer ([Font Awesome](http://fontawesome.io/) is used, so only match the name of the icon, but do not include `fa-`)
+- `social` - List of social networks for icons in the contact card and the footer ([Font Awesome](http://fontawesome.io/) is used, so only match the name of the `icon`, but do not include `fa-`)
 
-### Build Settings
+### URLs and Outputting
 
-```yaml
-markdown: kramdown
-highlighter: rouge
-incremental: false
-future: false
-plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - octopress-autoprefixer
-compress_html:
-  clippings: all
-  comments: all
-  startings: [html, head, body]
-include: 
-  - _pages
-exclude:
-  - _screenshots
-  - .DS_Store
-  - Gemfile
-  - Gemfile.lock
-  - LICENSE.txt
-  - README.md
-```
-
-- `markdown` - Markdown parser used in the site. 
-- `highlighter` - The code highlighter used in the site. 
-- `incremental` - If we are using incremental build. 
-- `future` - If we are using future posts.
-- `plugins` - Plugins used to build the site. 
-- `compress_html` - What we are going to compress. 
-- `include` - Folders that are included in `_site`.
-- `exclude` - Folders that are excluded from `_site`.
-
-
-### Outputting
-
-```yaml 
-paginate: 5
-paginate_path: "/blog/page-:num"
-permalink: /:year/:month/:day/:title/
-```
-
-- `paginate` - Number of blog posts per page
-- `paginate_path` - URL structure of paginated pages
-- `permalink` - URL structure of blog posts
-- `timezone` - 
+- `permalinks` - URL structure of blog posts and categories. Post URLs use the `date` in the front matter and the file name without its date prefix. 
+- `pagination.pagerSize` - Number of blog posts per page
+- `timeZone` - Time zone for dates that don't include one
 
 ## How to...
 
 ### Create a post?
 
-Post live in `_posts` folders and they have this yaml from matter structure: 
+Posts live in the `content/posts` folder. Create one with:
+
+```shell
+$ hugo new content posts/2026-12-31-my-post.md
+```
+
+Start the file name with the date of the post. The URL uses the `date` in the front matter and the rest of the file name, so this one ends in `/my-post/`. Posts have this YAML front matter structure: 
 
 ```yaml
 ---
-layout: post
 title: ""
 author: username
 date: 
-categories:
+categories: []
 description: 
 image: 
 image-fp:
@@ -222,17 +172,16 @@ image-fp:
 
 This is the YAML front matter block for blog posts.
 
-- `layout` - This field will always be post
 - `title` - The title of the blog post
 - `date` - The date that will appear on the blog post
-- `categories` - Optional field that can be entered as an array or a list. The categories shouldn't have blank spaces. If you wan to have categories with more than one word, use a hyphen `-`. 
+- `categories` - Optional list. The categories shouldn't have blank spaces. If you wan to have categories with more than one word, use a hyphen `-`. 
 - `description` - Optional field for SEO (recommended to not go over 160 characters)
 - `image` - The blog theme was designed for 2000x1200px images (optimize your images because this is a picture heavy theme)
 - `image-fp` - Optional field for card layouts for image optimization and page speed (designed for 500x300px images)
 
 ### Add a responsive video
 
-You can embed a video from YouTube, Vimeo, or Google Drive that responsively sizes to fit the width of its parent. To help with GDPR compliance, the include is using the privacy enhanced version of YouTube and Vimeo providers out of the box. This feature was copied from [Minimal Mistakes theme][mmistakes-theme], and they got the inspiration from <http://embedresponsively.com>. 
+You can embed a video from YouTube, Vimeo, or Google Drive that responsively sizes to fit the width of its parent. To help with GDPR compliance, the shortcode is using the privacy enhanced version of YouTube and Vimeo providers out of the box. This feature was copied from [Minimal Mistakes theme][mmistakes-theme], and they got the inspiration from <http://embedresponsively.com>. 
 
 | Parameter  | Required     | Description                                                |
 | ---------- | ------------ | ---------------------------------------------------------- |
@@ -243,32 +192,27 @@ You can embed a video from YouTube, Vimeo, or Google Drive that responsively siz
 
 To embed the following YouTube video at url `https://www.youtube.com/watch?v=XsxDH4HcOWA` (long version) or `https://youtu.be/XsxDH4HcOWA` (short version) into a post or page's main content you'd use:
 
-```liquid
-{% include video id="XsxDH4HcOWA" provider="youtube" %}
+```go-html-template
+{{< video id="XsxDH4HcOWA" provider="youtube" >}}
 ```
 
 **Tip:** if you'd like to start the video at a particular timestamp, you can append `?start=110` (for instance) to the video `id` in order to have the video start at 1:50.
-{: .notice--info }
 
 #### Vimeo
 
 To embed the following Vimeo video at url `https://vimeo.com/212731897` into a post or page's main content you'd use:
 
-```liquid
-{% include video id="212731897" provider="vimeo" %}
+```go-html-template
+{{< video id="212731897" provider="vimeo" >}}
 ```
-
-{% include video id="212731897" provider="vimeo" %}
 
 #### Google Drive
 
 To embed the following Google Drive video at url `https://drive.google.com/file/d/1u41lIbMLbV53PvMbyYc9HzvBug5lNWaO/preview` into a post or page's main content you'd use:
 
-```liquid
-{% include video id="1u41lIbMLbV53PvMbyYc9HzvBug5lNWaO" provider="google-drive" %}
+```go-html-template
+{{< video id="1u41lIbMLbV53PvMbyYc9HzvBug5lNWaO" provider="google-drive" >}}
 ```
-
-{% include video id="1u41lIbMLbV53PvMbyYc9HzvBug5lNWaO" provider="google-drive" %}
 
 ## Issues
 
@@ -309,16 +253,13 @@ We would like to specially acknowledge Thomas Vaeth work creating this template 
 
 
 
-[Jekyll]: https://jekyllrb.com
+[Hugo]: https://gohugo.io
+[DartSass]: https://sass-lang.com/dart-sass/
 [LICENSE]: LICENSE
 [LICENSE4CONTENT]: LICENSE4CONTENT.txt
-[Bundler]: https://bundler.io
-[JekyllDocs]: https://jekyllrb.com/docs/
-[`Gemfile`]: Gemfile
+[`netlify.toml`]: netlify.toml
 [trophy-template]: http://thomasvaeth.com/trophy/
 [Netlify]: https://netlify.com
-[Gemfile]: Gemfile
-[jemoji]: https://github.com/jekyll/jemoji
 [FontAwesome]: http://fontawesome.io/
 [JekylCodex]: https://jekyllcodex.org
 [mmistakes-theme]: https://github.com/mmistakes/minimal-mistakes/

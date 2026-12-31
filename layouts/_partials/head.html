@@ -1,0 +1,58 @@
+{{- $title := site.Title -}}
+{{- if not .IsHome }}{{ $title = printf "%s | %s" .Title site.Title }}{{ end -}}
+{{- $description := .Description | default site.Params.description -}}
+{{- $image := .Params.image | default site.Params.default_img -}}
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{{ $title }}</title>
+  <meta name="author" content="{{ site.Params.name }}">
+  <meta name="description" content="{{ $description }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:image" content="{{ $image }}">
+  <meta property="og:type" content="blog">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:description" content="{{ $description }}">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:url" content="{{ .Permalink }}">
+  <meta name="twitter:site" content="{{ site.Title }}">
+  {{- with site.Params.twitter_username }}
+  <meta name="twitter:creator" content="@{{ . }}">
+  {{- end }}
+  <meta name="twitter:domain" content="{{ strings.TrimSuffix "/" site.BaseURL }}">
+  <meta property="twitter:image" content="{{ $image }}">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inconsolata|Lora|Space+Mono:700">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/4.2.0/normalize.min.css">
+  {{- $opts := dict
+    "transpiler" "dartsass"
+    "targetPath" "assets/css/main.css"
+    "outputStyle" "compressed"
+  }}
+  {{- with resources.Get "scss/main.scss" | css.Sass $opts }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{- end }}
+
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "feed.xml" | absURL }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+
+  <!-- insert favicons. use https://realfavicongenerator.net/ -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest">
+    <link rel="mask-icon" href="/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="/assets/images/favicon/favicon.ico">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="/assets/images/favicon/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+  <!-- end custom head snippets -->
+</head>

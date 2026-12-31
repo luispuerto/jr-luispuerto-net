@@ -1,0 +1,26 @@
+{{- $rfc822 := "Mon, 02 Jan 2006 15:04:05 -0700" -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.Title }}</title>
+    <description>{{ site.Params.description }}</description>
+    <link>{{ site.Home.Permalink }}</link>
+    <atom:link href="{{ "feed.xml" | absURL }}" rel="self" type="application/rss+xml"/>
+    <pubDate>{{ now.UTC.Format $rfc822 }}</pubDate>
+    <lastBuildDate>{{ now.UTC.Format $rfc822 }}</lastBuildDate>
+    <generator>Hugo {{ hugo.Version }}</generator>
+    {{- range first 10 $posts }}
+      <item>
+        <title>{{ .Title }}</title>
+        <description>{{ .Content | transform.XMLEscape | safeHTML }}</description>
+        <pubDate>{{ .Date.Format $rfc822 }}</pubDate>
+        <link>{{ .Permalink }}</link>
+        <guid isPermaLink="true">{{ .Permalink }}</guid>
+        {{- range .Params.categories }}
+        <category>{{ . }}</category>
+        {{- end }}
+      </item>
+    {{- end }}
+  </channel>
+</rss>

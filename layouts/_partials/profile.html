@@ -1,0 +1,18 @@
+{{- $author := index site.Params.authors (.Params.author | default "") | default dict -}}
+<section class="profile">
+  <div class="profile__card">
+    <div class="profile__img">
+      <figure class="absolute-bg" style="{{ partial "bg.html" ($author.profile_img | default site.Params.profile_img) }}"></figure>
+    </div>
+    <div class="profile__container">
+      <b>{{ $author.name | default site.Params.name }}</b>
+      <p>{{ $author.about | default site.Params.about }}</p>
+      <ul class="profile__social">
+        {{- with $author.email | default site.Params.email }}
+          <li><a class="fa fa-lg fa-envelope-o" href="mailto:{{ . }}"></a></li>
+        {{- end }}
+        {{ partial "social.html" ($author.social | default site.Params.social) }}
+      </ul>
+    </div>
+  </div>
+</section>

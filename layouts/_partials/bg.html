@@ -1,0 +1,6 @@
+{{- /* Returns an inline background-image style for the given image URL. */ -}}
+{{- $style := "" -}}
+{{- with . -}}
+  {{- $style = printf "background-image: url('%s');" . | safeCSS -}}
+{{- end -}}
+{{- return $style -}}
